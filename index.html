@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="description" content="Premium futuristic whiteboard for teaching and annotation" />
+    <title>Nova Whiteboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <iframe id="contentFrame" class="content-frame" title="Embedded content" srcdoc="<!doctype html><html><body style='margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at top,#16203f 0%,#050816 100%);color:#f5f7ff;display:grid;place-items:center;min-height:100vh;'><div style='text-align:center;max-width:560px;padding:24px;'> <h1 style='font-size:28px;margin:0 0 8px;'>Nova Whiteboard</h1><p style='opacity:0.72;line-height:1.6;'>Enter a URL to load a page beneath the transparent board. Draw, annotate, and teach without leaving the canvas.</p></div></body></html>"></iframe>
+      <canvas id="boardCanvas"></canvas>
+
+      <div class="hud">
+        <div id="toolbar" class="toolbar glass">
+          <div class="toolbar-handle" aria-label="Drag toolbar"></div>
+          <div class="toolbar-controls">
+            <button class="tool-btn active" data-tool="pen" title="Pen (P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-8 8-7-7 8-8z"/><path d="M4 17l3 3 10-10"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l6-6 6 6-6 6H4z"/><path d="M10 12l6-6 4 4-6 6"/></svg>
+            </button>
+            <label class="color-input glass-chip" title="Pick color">
+              <span>Color</span>
+              <input id="colorInput" type="color" value="#7c5cff" />
+            </label>
+            <label class="size-control glass-chip" title="Brush size">
+              <span id="sizeLabel">6 px</span>
+              <input id="sizeSlider" type="range" min="1" max="30" value="6" />
+            </label>
+          </div>
+          <button id="toolbarToggle" class="toolbar-toggle" aria-label="Collapse toolbar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="floating-panel glass">
+          <div class="panel-row">
+            <input id="iframeUrl" type="text" placeholder="https://example.com" spellcheck="false" />
+            <button id="loadFrameBtn" class="action-btn">Load</button>
+            <button id="pointerModeToggle" class="action-btn">Canvas</button>
+          </div>
+          <div class="panel-meta">
+            <span id="statusBadge">Pen • 6px</span>
+            <span>Space to pan</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
